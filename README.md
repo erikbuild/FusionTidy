@@ -122,6 +122,8 @@ The `panel_id` and `panel_name` settings are only used when `use_custom_panel` i
 
 Restart the add-in after changing the file. An update replaces it, so change it again afterwards.
 
+If you unpin the button in the toolbar, it stays unpinned when Fusion restarts. An update may pin it again.
+
 ## Project Structure
 
 ```
