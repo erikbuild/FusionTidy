@@ -12,7 +12,7 @@ Imported STEP files and iterative design work leave behind a mess: bodies at the
 
 ## Installation
 
-1. [Download FusionTidy-1.1.0.zip](https://github.com/erikbuild/FusionTidy/releases/download/v1.1.0/FusionTidy-1.1.0.zip) and unzip it.
+1. [Download FusionTidy-1.1.1.zip](https://github.com/erikbuild/FusionTidy/releases/download/v1.1.1/FusionTidy-1.1.1.zip) and unzip it.
 2. Copy the `erikbuild-FusionTidy` folder from it into Fusion's add-ins folder. Copy the folder itself, not just the files in it.
 
    | OS | Add-ins folder |
