@@ -15,7 +15,7 @@ Imported STEP files and iterative design work leave behind a mess: bodies at the
 **macOS:**
 ```
 cd ~/Library/Application\ Support/Autodesk/Autodesk\ Fusion\ 360/API/AddIns/
-git clone https://github.com/erikbuild/FusionTidy.git
+git clone https://github.com/erikbuild/FusionTidy.git erikbuild-FusionTidy
 ```
 
 **Windows:**
