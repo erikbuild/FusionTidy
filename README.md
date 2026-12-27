@@ -12,25 +12,25 @@ Imported STEP files and iterative design work leave behind a mess: bodies at the
 
 ## Installation
 
-**macOS:**
+1. [Download FusionTidy-1.1.0.zip](https://github.com/erikbuild/FusionTidy/releases/download/v1.1.0/FusionTidy-1.1.0.zip) and unzip it.
+2. Copy the `erikbuild-FusionTidy` folder from it into Fusion's add-ins folder. Copy the folder itself, not just the files in it.
+
+   | OS | Add-ins folder |
+   |---|---|
+   | macOS | `~/Library/Application Support/Autodesk/Autodesk Fusion 360/API/AddIns/` |
+   | Windows | `%AppData%\Autodesk\Autodesk Fusion 360\API\AddIns\` |
+
+   The add-in should work on Windows, but this version has only been tested on macOS.
+
+3. In Fusion, go to **UTILITIES > ADD-INS** or press **Shift+S**. Find **erikbuild-FusionTidy** in the list and turn on its **Run** switch. Tick **Run on Startup** as well if you want it to start with Fusion.
+
+A **"FusionTidy"** button will appear in the **INSPECT** toolbar panel. It can also go in [a panel of its own](#configuration).
+
+To run the add-in from a clone instead, give the clone's folder the add-in's name and link it with the **+** button in **UTILITIES > ADD-INS**:
+
 ```
-cd ~/Library/Application\ Support/Autodesk/Autodesk\ Fusion\ 360/API/AddIns/
 git clone https://github.com/erikbuild/FusionTidy.git erikbuild-FusionTidy
 ```
-
-**Windows:**
-Download or clone this repository, then copy the `FusionTidy` folder to your Fusion 360 add-ins directory:
-```
-%AppData%\Autodesk\Autodesk Fusion 360\API\AddIns\
-```
-
-Then in Fusion 360:
-
-1. Go to **UTILITIES > ADD-INS** (or press **Shift+S**)
-2. Select the **Add-Ins** tab
-3. Find **FusionTidy** in the list and click **Run**
-
-A **"FusionTidy"** button will appear in the **INSPECT** toolbar panel.
 
 ## Usage
 
@@ -108,17 +108,19 @@ The add-in reads settings from `config.json` in the add-in directory. If the fil
 {
     "use_custom_panel": false,
     "panel_id": "CustomPlugins_Panel",
-    "panel_name": "CUSTOM PLUGINS"
+    "panel_name": "ERIKBUILD"
 }
 ```
 
 | Setting | Default | Description |
 |---|---|---|
 | `use_custom_panel` | `false` | When `true`, creates a dedicated toolbar panel in the Solid tab instead of using the built-in Inspect panel. |
-| `panel_id` | `"Custom_Panel"` | Internal ID for the custom panel. |
-| `panel_name` | `"MY CUSTOM PLUGINS"` | Display name shown in the toolbar for the custom panel. |
+| `panel_id` | `"CustomPlugins_Panel"` | Internal ID for the custom panel. |
+| `panel_name` | `"ERIKBUILD"` | Display name shown in the toolbar for the custom panel. |
 
 The `panel_id` and `panel_name` settings are only used when `use_custom_panel` is `true`. When `false`, the button appears in the Inspect panel as usual.
+
+Restart the add-in after changing the file. An update replaces it, so change it again afterwards.
 
 ## Project Structure
 
@@ -131,7 +133,8 @@ FusionTidy/
 │   ├── 16x16.png                  # Toolbar icons
 │   ├── 32x32.png
 │   └── 64x64.png
-├── tests/                         # Unit tests
+├── tests/                         # Unit tests, and a check of the button for Fusion
+├── INSTALL.txt                    # Install steps for the release zip
 ├── LICENSE
 └── README.md
 ```
