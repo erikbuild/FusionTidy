@@ -1,0 +1,6 @@
+{
+    "autodeskProduct": "Fusion",
+    "type": "script",
+    "scriptType": "python",
+    "description": "Checks which toolbar panel FusionTidy puts its button in."
+}

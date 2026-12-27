@@ -30,6 +30,12 @@ def load_config():
         return {}
 
 
+def design_panel(panel_id):
+    """The design workspace's panel with this id, or None. Other workspaces have panels with the same ids."""
+    workspace = _ui.workspaces.itemById(WORKSPACE_ID)
+    return workspace.toolbarPanels.itemById(panel_id) if workspace else None
+
+
 def get_or_create_custom_panel(panel_id, panel_name):
     try:
         workspace = _ui.workspaces.itemById(WORKSPACE_ID)
@@ -68,15 +74,15 @@ def run(context):
 
         panel = None
         if config.get('use_custom_panel'):
-            panel_id = config.get('panel_id', 'ErikBuildPlugins_Panel')
-            panel_name = config.get('panel_name', 'ERIKBUILD PLUGINS')
+            panel_id = config.get('panel_id', 'CustomPlugins_Panel')
+            panel_name = config.get('panel_name', 'ERIKBUILD')
             _custom_panel_id = panel_id
             panel = get_or_create_custom_panel(panel_id, panel_name)
 
         if not panel:
-            panel = _ui.allToolbarPanels.itemById(PANEL_ID)
+            panel = design_panel(PANEL_ID)
         if not panel:
-            panel = _ui.allToolbarPanels.itemById(FALLBACK_PANEL_ID)
+            panel = design_panel(FALLBACK_PANEL_ID)
 
         if panel:
             _active_panel_id = panel.id
@@ -95,7 +101,7 @@ def stop(context):
     global _handlers, _active_panel_id, _custom_panel_id
     try:
         if _active_panel_id:
-            panel = _ui.allToolbarPanels.itemById(_active_panel_id)
+            panel = design_panel(_active_panel_id)
             if panel:
                 ctrl = panel.controls.itemById(CMD_ID)
                 if ctrl:
